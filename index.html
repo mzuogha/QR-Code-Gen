@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Password to QR code</title>
-<meta name="claude:search" content="A QR code generator for passwords. Type a password and a scannable code appears, made in the browser.">
+<title>QR code generator</title>
+<meta name="claude:search" content="A QR code generator. Type any text or link and a scannable code appears, made in the browser.">
 <style>
 :root{color-scheme:light;--bg:#e8eef0;--fg:#10262c;--field:#fff;--line:#53727a;--btn:#0b5563;--btnfg:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f2025;--fg:#e4f0f2;--field:#19333a;--line:#7ba0a8;--btn:#8fd3df;--btnfg:#082127}}
@@ -16,35 +16,51 @@ h1{font-size:1.6rem;margin:0 0 1rem}
 input,button{font:inherit;width:100%;padding:.75rem;border-radius:6px;margin-bottom:.75rem}
 input{background:var(--field);color:var(--fg);border:1px solid var(--line)}
 button{border:0;background:var(--btn);color:var(--btnfg);cursor:pointer}
-#qr{background:#fff;padding:24px;width:max-content;margin:1rem auto}
+#qr{background:#fff;padding:8px;width:max-content;margin:1rem auto}
 #qr:empty{display:none}
 #qr img,#qr canvas{max-width:100%;height:auto}
 </style>
 </head>
 <body>
 <main>
-<h1>Password to QR code</h1>
-<label for="pw">Password</label>
-<input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
-<button id="show" type="button">Show password</button>
+<h1>QR code generator</h1>
+<label for="pw">Text or link</label>
+<input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button id="show" type="button">Hide text</button>
 <button id="clear" type="button">Clear</button>
-<div id="qr" role="img" aria-label="QR code of your password"></div>
-<p id="msg" aria-live="polite">The code is made on your device. Anyone who scans it can read the password.</p>
+<label for="logo">Logo (optional)</label>
+<input id="logo" type="file" accept="image/*">
+<div id="qr" role="img" aria-label="Your QR code"></div>
+<button id="dl" type="button" hidden>Download PNG</button>
+<p id="msg" aria-live="polite">The code is made on your device. Anyone who scans it can read what you typed.</p>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/easyqrcodejs@4.6.2/dist/easy.qrcode.min.js"></script>
 <script>
-const pw=document.getElementById('pw'),qr=document.getElementById('qr'),show=document.getElementById('show'),msg=document.getElementById('msg'),note=msg.textContent;
+const pw=document.getElementById('pw'),qr=document.getElementById('qr'),show=document.getElementById('show'),msg=document.getElementById('msg'),note=msg.textContent,file=document.getElementById('logo'),dl=document.getElementById('dl');
+let logo=null;
 function draw(){
-  qr.innerHTML='';msg.textContent=note;
+  qr.innerHTML='';msg.textContent=note;dl.hidden=true;
   if(!pw.value)return;
   try{
-    new QRCode(qr,{text:pw.value,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
+    new QRCode(qr,{text:pw.value,width:220,height:220,quietZone:16,quietZoneColor:"#fff",correctLevel:logo?QRCode.CorrectLevel.H:QRCode.CorrectLevel.M,...logo});
+    dl.hidden=false;
     qr.removeAttribute('title');
-  }catch(e){qr.innerHTML='';msg.textContent='Could not make the code. Check your connection, or try a shorter password.';}
+  }catch(e){qr.innerHTML='';msg.textContent='Could not make the code. Check your connection, or try a shorter text.';}
 }
 pw.addEventListener('input',draw);
-show.onclick=()=>{const hidden=pw.type==='password';pw.type=hidden?'text':'password';show.textContent=hidden?'Hide password':'Show password';};
-document.getElementById('clear').onclick=()=>{pw.value='';draw();pw.focus();};
+show.onclick=()=>{const hidden=pw.type==='password';pw.type=hidden?'text':'password';show.textContent=hidden?'Hide text':'Show text';};
+file.onchange=()=>{
+  logo=null;draw();
+  const f=file.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{const i=new Image();
+    i.onload=()=>{const k=50/Math.max(i.width,i.height);logo={logo:r.result,logoWidth:i.width*k,logoHeight:i.height*k,logoBackgroundTransparent:false};draw();};
+    i.onerror=()=>{msg.textContent='That image could not be read. Try a PNG or JPG.';};
+    i.src=r.result;};
+  r.readAsDataURL(f);
+};
+dl.onclick=()=>{const a=document.createElement('a');a.href=qr.querySelector('canvas').toDataURL('image/png');a.download='qr-code.png';a.click();};
+document.getElementById('clear').onclick=()=>{logo=null;file.value='';pw.value='';draw();pw.focus();};
 </script>
 </body>
 </html>
