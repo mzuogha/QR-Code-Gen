@@ -34,6 +34,9 @@ Upload `index.html` to any static host. The background image is built into the f
 
 ## Version history
 
+- **1.9:** Made the two-column layout the default.
+- **1.8:** Placed the Hide text and Clear buttons side by side.
+- **1.7:** Turned the theme and version history controls into icons.
 - **1.6:** Added a background image.
 - **1.5:** Added a light and dark mode button.
 - **1.4:** Added version history to the page.
