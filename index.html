@@ -48,8 +48,6 @@ summary::-webkit-details-marker{display:none}
 <label for="pw">Text or link</label>
 <input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
 <div class="row"><button id="show" type="button">Hide text</button><button id="clear" type="button">Clear</button></div>
-<label for="logo">Logo (optional)</label>
-<input id="logo" type="file" accept="image/*">
 <div id="qr" role="img" aria-label="Your QR code"></div>
 <button id="dl" type="button" hidden>Download PNG</button>
 <p id="msg" aria-live="polite">The code is made on your device. Anyone who scans it can read what you typed.</p>
@@ -62,7 +60,7 @@ summary::-webkit-details-marker{display:none}
 <li><b>1.6</b> (29 Dec 2026): Added a background image.</li>
 <li><b>1.5</b> (29 Dec 2026): Added a light and dark mode button.</li>
 <li><b>1.4</b> (29 Dec 2026): Added this version history.</li>
-<li><b>1.3</b> (29 Dec 2026): Added logo and PNG download options.</li>
+<li><b>1.3</b> (29 Dec 2026): Added a PNG download option.</li>
 <li><b>1.2</b> (29 Dec 2026): Switched to EasyQRCodeJS.</li>
 <li><b>1.1</b> (29 Dec 2026): Made it a general QR code generator for text, links and passwords.</li>
 <li><b>1.0</b> (29 Dec 2026): First release as a password to QR code tool.</li>
@@ -71,31 +69,20 @@ summary::-webkit-details-marker{display:none}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/easyqrcodejs@4.6.2/dist/easy.qrcode.min.js"></script>
 <script>
-const pw=document.getElementById('pw'),qr=document.getElementById('qr'),show=document.getElementById('show'),msg=document.getElementById('msg'),note=msg.textContent,file=document.getElementById('logo'),dl=document.getElementById('dl');
-let logo=null;
+const pw=document.getElementById('pw'),qr=document.getElementById('qr'),show=document.getElementById('show'),msg=document.getElementById('msg'),note=msg.textContent,dl=document.getElementById('dl');
 function draw(){
   qr.innerHTML='';msg.textContent=note;dl.hidden=true;
   if(!pw.value)return;
   try{
-    new QRCode(qr,{text:pw.value,width:220,height:220,quietZone:16,quietZoneColor:"#fff",correctLevel:logo?QRCode.CorrectLevel.H:QRCode.CorrectLevel.M,...logo});
+    new QRCode(qr,{text:pw.value,width:220,height:220,quietZone:16,quietZoneColor:"#fff",correctLevel:QRCode.CorrectLevel.M});
     dl.hidden=false;
     qr.removeAttribute('title');
   }catch(e){qr.innerHTML='';msg.textContent='Could not make the code. Check your connection, or try a shorter text.';}
 }
 pw.addEventListener('input',draw);
 show.onclick=()=>{const hidden=pw.type==='password';pw.type=hidden?'text':'password';show.textContent=hidden?'Hide text':'Show text';};
-file.onchange=()=>{
-  logo=null;draw();
-  const f=file.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=()=>{const i=new Image();
-    i.onload=()=>{const k=50/Math.max(i.width,i.height);logo={logo:r.result,logoWidth:i.width*k,logoHeight:i.height*k,logoBackgroundTransparent:false};draw();};
-    i.onerror=()=>{msg.textContent='That image could not be read. Try a PNG or JPG.';};
-    i.src=r.result;};
-  r.readAsDataURL(f);
-};
 dl.onclick=()=>{const a=document.createElement('a');a.href=qr.querySelector('canvas').toDataURL('image/png');a.download='qr-code.png';a.click();};
-document.getElementById('clear').onclick=()=>{logo=null;file.value='';pw.value='';draw();pw.focus();};
+document.getElementById('clear').onclick=()=>{pw.value='';draw();pw.focus();};
 </script>
 <script>
 (function(){
