@@ -39,6 +39,13 @@ details{grid-column:1/-1!important}
 summary{width:3rem;line-height:3rem;font-size:1.4rem;text-align:center;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 .row{display:flex;gap:.75rem}
+@media (min-width:640px){
+main{grid-template-rows:auto auto auto auto 1fr auto auto}
+#qr,#qr:empty{grid-row:2/6;margin:0 auto}
+#msg{grid-row:5;align-self:end;margin:1rem 0 0}
+#dl{grid-row:6;margin-top:.75rem}
+details{grid-row:7}
+}
 </style>
 </head>
 <body>
@@ -54,6 +61,7 @@ summary::-webkit-details-marker{display:none}
 <details>
 <summary title="Version history" aria-label="Version history">🕘</summary>
 <ul>
+<li><b>1.10</b> (29 Dec 2026): Aligned the privacy note with the QR code box.</li>
 <li><b>1.9</b> (29 Dec 2026): Made the two-column layout the default.</li>
 <li><b>1.8</b> (29 Dec 2026): Placed the Hide text and Clear buttons side by side.</li>
 <li><b>1.7</b> (29 Dec 2026): Turned the theme and version history controls into icons.</li>

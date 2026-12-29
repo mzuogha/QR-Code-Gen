@@ -33,6 +33,7 @@ Upload `index.html` to any static host. The background image is built into the f
 
 ## Version history
 
+- **1.10:** Aligned the privacy note with the QR code box.
 - **1.9:** Made the two-column layout the default.
 - **1.8:** Placed the Hide text and Clear buttons side by side.
 - **1.7:** Turned the theme and version history controls into icons.
