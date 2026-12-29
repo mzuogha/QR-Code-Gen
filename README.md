@@ -7,7 +7,11 @@ A single-page web tool that turns any text, link or password into a QR code in y
 - The code updates as you type
 - Show or hide what you type
 - Clear the field and code with one button
-- Light and dark mode
+- Add your own logo to the centre of the code
+- Download the code as a PNG
+- Light and dark mode button that remembers your choice
+- Custom background image
+- Version history on the page
 
 ## Usage
 
@@ -24,7 +28,19 @@ A single-page web tool that turns any text, link or password into a QR code in y
 
 ## Setup
 
-Upload `index.html` to any static host.
+Upload `index.html` to any static host. The background image is built into the file.
+
+**Live site:** https://mzuogha.github.io/QR-Code-Gen/
+
+## Version history
+
+- **1.6:** Added a background image.
+- **1.5:** Added a light and dark mode button.
+- **1.4:** Added version history to the page.
+- **1.3:** Added logo and PNG download options.
+- **1.2:** Switched to EasyQRCodeJS.
+- **1.1:** Became a general QR code generator.
+- **1.0:** First release as a password to QR code tool.
 
 ## Built with
 
